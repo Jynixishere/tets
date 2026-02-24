@@ -1,27 +1,20 @@
-# Discord Bot with Dashboard
+# Chatter (Discord-Inspired Windows App)
 
-A simple Discord bot (prefix commands) paired with an Express web dashboard.
+A Discord-inspired chat interface that can be installed on Windows as a desktop app using PWA install (Edge or Chrome).
 
 ## Features
-- `!ping`, `!help`, `!stats` commands.
-- Live dashboard at `http://localhost:3000`.
-- JSON status endpoint at `/api/status`.
+- Familiar layout: server rail, channels, chat, members list.
+- Multi-channel local message simulation.
+- Install button (`beforeinstallprompt`) for desktop-style launch.
+- Offline caching via service worker.
 
-## Setup
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Create your env file:
-   ```bash
-   cp .env.example .env
-   ```
-3. Fill in your Discord values in `.env`.
-4. Start the app:
-   ```bash
-   npm start
-   ```
+## Run
+```bash
+npm install
+npm start
+```
+Then open `http://localhost:3000` and use the browser install option (or the in-app **Install App** button when available).
 
-## Notes
-- Enable **Message Content Intent** for your bot in the Discord Developer Portal.
-- Dashboard can run even before bot fully connects, but status will show offline until login succeeds.
+## Important
+- This is an original, Discord-inspired interface built for learning/prototyping.
+- It is not an official Discord client and does not connect to Discord APIs.

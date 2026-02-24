@@ -3,46 +3,64 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Discord Bot Dashboard</title>
+    <meta name="theme-color" content="#313338" />
+    <title>Chatter</title>
+    <link rel="manifest" href="manifest.webmanifest" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <main class="container">
-      <h1>Discord Bot Dashboard</h1>
-      <p class="subtitle">Live status for your Discord bot and command usage.</p>
+    <div class="app-shell">
+      <aside class="servers-bar" aria-label="Servers">
+        <button class="server active">C</button>
+        <button class="server">G</button>
+        <button class="server">D</button>
+        <button class="server">+</button>
+      </aside>
 
-      <section class="card-grid">
-        <article class="card">
-          <h2>Status</h2>
-          <p id="onlineStatus">Checking…</p>
-        </article>
-        <article class="card">
-          <h2>Uptime</h2>
-          <p id="uptime">--</p>
-        </article>
-        <article class="card">
-          <h2>Messages Seen</h2>
-          <p id="messagesSeen">0</p>
-        </article>
-        <article class="card">
-          <h2>Commands Run</h2>
-          <p id="commandsRan">0</p>
-        </article>
-        <article class="card">
-          <h2>Last Command</h2>
-          <p id="lastCommand">none</p>
-        </article>
-        <article class="card">
-          <h2>Guilds Connected</h2>
-          <p id="guilds">0</p>
-        </article>
-      </section>
+      <aside class="channels-panel">
+        <header class="panel-header">Chatter Community</header>
+        <div class="channels-group">
+          <p class="group-title">Text Channels</p>
+          <button class="channel active" data-channel="general"># general</button>
+          <button class="channel" data-channel="showcase"># showcase</button>
+          <button class="channel" data-channel="support"># support</button>
+        </div>
+        <div class="user-card">
+          <div class="avatar">U</div>
+          <div>
+            <p class="name">You</p>
+            <p class="status">Online</p>
+          </div>
+        </div>
+      </aside>
 
-      <section class="card">
-        <h2>Preferred Guild</h2>
-        <p id="guildName">No guild selected</p>
-      </section>
-    </main>
+      <main class="chat-panel">
+        <header class="chat-header">
+          <h1 id="channelTitle"># general</h1>
+          <div class="header-actions">
+            <button id="installBtn" class="install hidden">Install App</button>
+            <input type="text" placeholder="Search" aria-label="Search" />
+          </div>
+        </header>
+
+        <section id="messageList" class="messages" aria-live="polite"></section>
+
+        <form id="composer" class="composer">
+          <input id="messageInput" type="text" placeholder="Message #general" maxlength="280" autocomplete="off" />
+          <button type="submit">Send</button>
+        </form>
+      </main>
+
+      <aside class="members-panel">
+        <header class="panel-header">Members — 4</header>
+        <ul>
+          <li><span class="dot online"></span>Codex</li>
+          <li><span class="dot online"></span>You</li>
+          <li><span class="dot idle"></span>Designer</li>
+          <li><span class="dot offline"></span>Tester</li>
+        </ul>
+      </aside>
+    </div>
 
     <script src="app.js"></script>
   </body>

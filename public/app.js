@@ -1,31 +1,93 @@
-const formatDuration = (seconds) => {
-  const hrs = Math.floor(seconds / 3600);
-  const mins = Math.floor((seconds % 3600) / 60);
-  const secs = seconds % 60;
-  return `${hrs}h ${mins}m ${secs}s`;
+const starterMessages = {
+  general: [
+    { author: 'Codex', text: 'Welcome to #general. This is a Discord-inspired desktop mockup.' },
+    { author: 'Designer', text: 'Install this on Windows from Edge/Chrome to run it as an app.' },
+  ],
+  showcase: [
+    { author: 'Designer', text: 'Post your latest UI experiments here.' },
+  ],
+  support: [
+    { author: 'Tester', text: 'Need help? Ask in this channel.' },
+  ],
 };
 
-const updateDashboard = async () => {
-  const response = await fetch('/api/status');
-  const data = await response.json();
+const state = {
+  activeChannel: 'general',
+  messages: structuredClone(starterMessages),
+};
 
-  const status = document.getElementById('onlineStatus');
-  status.textContent = data.online ? 'Online' : 'Offline';
-  status.className = data.online ? 'online' : 'offline';
+const channelTitle = document.getElementById('channelTitle');
+const messageList = document.getElementById('messageList');
+const composer = document.getElementById('composer');
+const messageInput = document.getElementById('messageInput');
+const installBtn = document.getElementById('installBtn');
 
-  document.getElementById('uptime').textContent = formatDuration(data.uptimeSeconds);
-  document.getElementById('messagesSeen').textContent = data.messagesSeen;
-  document.getElementById('commandsRan').textContent = data.commandsRan;
-  document.getElementById('lastCommand').textContent = data.lastCommand;
-  document.getElementById('guilds').textContent = data.connectedGuilds;
+let deferredInstallPrompt = null;
 
-  const guildName = document.getElementById('guildName');
-  if (data.preferredGuild) {
-    guildName.textContent = `${data.preferredGuild.name} (${data.preferredGuild.memberCount} members)`;
-  } else {
-    guildName.textContent = 'No guild selected (set DISCORD_GUILD_ID to show one).';
+const renderMessages = () => {
+  messageList.innerHTML = '';
+
+  state.messages[state.activeChannel].forEach((message) => {
+    const row = document.createElement('article');
+    row.className = 'message';
+    row.innerHTML = `
+      <div class="avatar">${message.author[0]}</div>
+      <div>
+        <strong>${message.author}</strong>
+        <p>${message.text}</p>
+      </div>
+    `;
+    messageList.appendChild(row);
+  });
+
+  messageList.scrollTop = messageList.scrollHeight;
+};
+
+const setChannel = (channelId) => {
+  state.activeChannel = channelId;
+  channelTitle.textContent = `# ${channelId}`;
+  messageInput.placeholder = `Message #${channelId}`;
+  document.querySelectorAll('.channel').forEach((button) => {
+    button.classList.toggle('active', button.dataset.channel === channelId);
+  });
+  renderMessages();
+};
+
+document.querySelectorAll('.channel').forEach((button) => {
+  button.addEventListener('click', () => setChannel(button.dataset.channel));
+});
+
+composer.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const text = messageInput.value.trim();
+  if (!text) {
+    return;
   }
-};
 
-updateDashboard();
-setInterval(updateDashboard, 5000);
+  state.messages[state.activeChannel].push({ author: 'You', text });
+  messageInput.value = '';
+  renderMessages();
+});
+
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  installBtn.classList.remove('hidden');
+});
+
+installBtn.addEventListener('click', async () => {
+  if (!deferredInstallPrompt) {
+    return;
+  }
+
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  installBtn.classList.add('hidden');
+});
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js');
+}
+
+setChannel('general');
