@@ -1,16 +1,13 @@
 {
-  "name": "discord-bot-dashboard",
+  "name": "chatter-desktop",
   "version": "1.0.0",
-  "description": "Discord bot with web dashboard",
+  "description": "Discord-inspired chat app with Windows-installable PWA support",
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
-    "dev": "node --watch src/index.js",
-    "check": "node --check src/index.js"
+    "check": "node --check src/index.js && node --check public/app.js && node --check public/sw.js"
   },
   "dependencies": {
-    "discord.js": "^14.16.3",
-    "dotenv": "^16.4.5",
     "express": "^4.21.1"
   }
 }

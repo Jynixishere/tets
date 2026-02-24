@@ -1,0 +1,17 @@
+{
+  "name": "Chatter",
+  "short_name": "Chatter",
+  "description": "Discord-inspired chat app UI installable on Windows.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#313338",
+  "theme_color": "#313338",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
